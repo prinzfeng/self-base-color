@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<title>发现你的自我底色</title>
+<link rel='stylesheet' href='https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap'>
+<link rel='stylesheet' href='style.css'>
+</head>
+<body>
+<div class='flash' id='flash'></div>
+<main id='app'>
+
+  <!-- ===== 视图：开场 ===== -->
+  <section class='view on' id='v-intro'>
+    <div class='orb-field'>
+      <div class='orb a'></div><div class='orb b'></div><div class='orb c'></div><div class='orb d'></div>
+    </div>
+    <p class='kicker'>Self · Colour</p>
+    <h1>发现你的<br>自我底色</h1>
+    <p class='intro-body'>
+      雾里散着六处地方，门、井、灯、路、雨、桥。<br>
+      每处只能做一件事，做完会落下一片颜色。<br>
+      走到最后，把这六片颜色倒进一只碗里，<br>
+      就能看见你藏得最深的那一层。
+    </p>
+    <div style='margin-top:34px'>
+      <button class='btn' id='go'>走进雾里</button>
+    </div>
+  </section>
+
+  <!-- ===== 视图：地图 ===== -->
+  <section class='view' id='v-map'>
+    <div class='topbar'>
+      <p class='kicker'>六处 · 雾中</p>
+      <p class='count'><b id='cnt'>0</b> / 6</p>
+    </div>
+    <div class='map' id='map'>
+      <svg id='lines'></svg>
+    </div>
+    <div class='shardbox' id='shardbox'>
+      <span class='label'>碎片</span>
+      <span id='shards' style='display:flex;gap:8px;align-items:center'></span>
+    </div>
+    <div class='mapfoot'>
+      <button class='btn' id='toMix' disabled>去调和</button>
+      <p class='hintline' id='maphint'>还有没走过的地方。</p>
+    </div>
+  </section>
+
+  <!-- ===== 视图：场景 ===== -->
+  <section class='view' id='v-scene'>
+    <button class='back' id='back'><span>←</span><span>回到雾里</span></button>
+    <div class='art' id='art'></div>
+    <p class='kicker' id='s-kicker'>第一处</p>
+    <h2 class='scene-title' id='s-title'></h2>
+    <p class='scene-desc' id='s-desc'></p>
+    <div class='opts' id='opts'></div>
+    <div id='s-echo'></div>
+  </section>
+
+  <!-- ===== 视图：调和 ===== -->
+  <section class='view' id='v-mix'>
+    <p class='kicker'>调和</p>
+    <h2 style='margin-top:12px'>六片颜色，倒进碗里</h2>
+    <p class='scene-desc' style='margin-top:10px'>它们不会平均地混在一起。<br>谁多一点，谁就是你的底色。</p>
+    <div class='bowl' id='bowl'></div>
+    <div style='margin-top:38px;text-align:center'>
+      <button class='btn' id='stir'>搅 动</button>
+    </div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section class='view' id='v-result'>
+    <p class='kicker'>你的底色</p>
+    <div class='swatch' id='swatch'><div class='veil'></div></div>
+    <div id='res-head'></div>
+    <div id='res-keys'></div>
+    <p class='res-body' id='res-body'></p>
+    <p class='res-line' id='res-line'></p>
+    <div class='bars'>
+      <p class='hd'>你的颜色构成</p>
+      <div id='res-bars'></div>
+    </div>
+    <div class='again'>
+      <button class='btn' id='redo'>再走一次</button>
+      <button class='btn btn-ghost' id='seeMap'>看看走过的地方</button>
+    </div>
+    <p class='note' id='res-note'></p>
+  </section>
+
+</main>
+<script src='game.js'></script>
+</body>
+</html>
